@@ -1,205 +1,281 @@
 "use client"
 
-import Link from "next/link"
-import { FileText, ArrowRight, Download, ChevronLeft, ChevronRight, Newspaper } from "lucide-react"
-import { useState, useRef } from "react"
+import { useRef } from "react"
+import { ArrowRight, ChevronLeft, ChevronRight, Download, ExternalLink, FileText, Mail } from "lucide-react"
 
-const news = [
+interface PressItem {
+  title: string
+  outlet: string
+  date: string
+  logo?: string
+  url?: string
+  note?: string
+}
+
+const pressItems: PressItem[] = [
   {
-    type: "Evento",
-    date: "15 Junio 2026",
-    title: "Jornada de puertas abiertas en Tetuán",
-    description: "Ven a conocer nuestro local, cómo trabajamos y únete a una ruta de rescate.",
-    link: "#",
+    title: "Reportaje en Espejo Público",
+    outlet: "Antena 3",
+    date: "Febrero 2023",
+    logo: "/images/medios/antena3.png",
+    note: "Emisión televisiva sobre nuestra labor en Madrid.",
   },
   {
-    type: "Evento",
-    date: "22 Junio 2026",
-    title: "Taller de aprovechamiento de alimentos",
-    description: "Aprende a sacar el máximo partido a los alimentos y reducir el desperdicio en casa.",
-    link: "#",
+    title:
+      "Descubre Refood, un proyecto que trabaja por crear barrios con cero desperdicio de alimentos y un tejido comunitario fuerte",
+    outlet: "Cadena SER",
+    date: "Enero 2023",
+    logo: "/images/medios/cadenaser.png",
+    url: "https://twitter.com/HoyxHoyMadrid/status/1618603266723483651",
   },
   {
-    type: "Noticia",
-    date: "1 Mayo 2026",
-    title: "ReFood Pan Bendito cumple 4 años",
-    description: "Celebramos el aniversario del núcleo de Carabanchel con cifras récord de impacto.",
-    link: "#",
+    title: "Entrevista en Las Mañanas por el Día Internacional contra el Desperdicio Alimentario",
+    outlet: "RNE",
+    date: "Septiembre 2022",
+    url: "https://www.rtve.es/play/audios/las-mananas-de-rne-con-inigo-alfonso/dia-mundial-contra-desperdicio-alimentos/6702603/",
   },
   {
-    type: "Noticia",
-    date: "15 Abril 2026",
-    title: "Nuevos comercios colaboradores en Tetuán",
-    description: "Tres nuevos establecimientos se suman a las rutas de rescate de alimentos.",
-    link: "#",
+    title: "Refood, jóvenes al rescate de comida en el norte de Madrid",
+    outlet: "El Confidencial",
+    date: "Enero 2022",
+    logo: "/images/medios/elconfidencial.png",
+    url: "https://www.elconfidencial.com/espana/madrid/2022-01-21/jovenes-rescate-comida-norte-madrid_3361124/",
   },
   {
-    type: "Evento",
-    date: "10 Abril 2026",
-    title: "Asamblea general de socios",
-    description: "Reunión anual para revisar el impacto del año y planificar el siguiente.",
-    link: "#",
+    title: "Reportaje en Te lo vas a comer",
+    outlet: "La Sexta",
+    date: "Septiembre 2021",
+    logo: "/images/medios/lasexta.jpg",
+    url: "https://www.lasexta.com/programas/te-lo-vas-a-comer/testimonio-mujer-usuaria-asociacion-refood-momentos-mas-duros-unicos-que-han-estado-son-ellos_20210923614c6e7a1d28e9000199df10.html",
+  },
+  {
+    title: "Entrevista en La Campana",
+    outlet: "Toro TV",
+    date: "Junio 2021",
+    logo: "/images/medios/eltorotv.png",
+    url: "https://www.youtube.com/watch?v=NWXNNRdUSZQ",
+  },
+  {
+    title: "Focus Group: Voluntariado en tiempos de Instagram",
+    outlet: "Gen Playz (RTVE)",
+    date: "Mayo 2021",
+    url: "https://www.rtve.es/play/videos/gen-playz/focus-group-voluntariado-tiempos-instagram/5919434/",
+  },
+  {
+    title: "Refood: combatiendo el hambre a través del rescate de excedentes alimentarios",
+    outlet: "El Mundo",
+    date: "Mayo 2021",
+    logo: "/images/medios/elmundo.png",
+    url: "https://www.elmundo.es/madrid/2021/05/31/60b3816421efa0cc428b45c8.html",
+  },
+  {
+    title: "Reportaje en Liarla Pardo",
+    outlet: "La Sexta",
+    date: "Mayo 2021",
+    logo: "/images/medios/lasexta.jpg",
+    url: "https://www.lasexta.com/programas/liarla-pardo/reportajes/dar-comida-quienes-mas-necesitan-evitando-que-acabe-basura-asi-labor-solidaria-refood-tetuan_20210502608ed7435e5adb00010090a3.html",
+  },
+  {
+    title: "Al rescate de ocho millones de toneladas de comida",
+    outlet: "El País",
+    date: "Abril 2021",
+    logo: "/images/medios/elpais.png",
+    url: "https://elpais.com/sociedad/pienso-luego-actuo/2021-04-04/al-rescate-de-ocho-millones-de-toneladas-de-comida.html",
+  },
+  {
+    title: "Entrevista en La Brújula de Madrid",
+    outlet: "Onda Cero",
+    date: "Marzo 2021",
+    logo: "/images/medios/ondacero.png",
+    url: "https://www.ondacero.es/emisoras/comunidad-madrid/madrid/audios-podcast/brujula-madrid/brujula-madrid-03032021_20210303603fdf010bd46700014dea1b.html",
+  },
+  {
+    title: "Reportaje en Más vale tarde",
+    outlet: "La Sexta",
+    date: "Diciembre 2020",
+    logo: "/images/medios/lasexta.jpg",
+    note: "Emisión televisiva en directo.",
+  },
+  {
+    title: "Llega a Madrid el Proyecto ReFood",
+    outlet: "El Salto",
+    date: "Mayo 2019",
+    logo: "/images/medios/elsaltodiario.png",
+    url: "https://www.elsaltodiario.com/consumo-que-suma/proyecto-refood-madrid",
+  },
+  {
+    title: "Rescatando el excedente de alimentos no servidos en los negocios",
+    outlet: "Tetuán 30 días",
+    date: "Abril 2019",
+    logo: "/images/medios/tetuan30dias.png",
+    url: "https://www.tetuan30dias.com/actualidad/rescatando-excedente-alimentos-no-servidos-negocios",
   },
 ]
 
-const memories = [
-  { title: "Memoria Anual 2025", type: "PDF", link: "/docs/memoria-2025.pdf", external: true },
-  { title: "Memoria Anual 2024", type: "PDF", link: "/docs/memoria-2024.pdf", external: true },
-  { title: "Todas las Memorias (2020–2025)", type: "Histórico", link: "/memoria-anual/", external: false },
+const memorias = [
+  { year: "2025", file: "/docs/memoria-2025.pdf", highlight: "Última memoria" },
+  { year: "2024", file: "/docs/memoria-2024.pdf", highlight: "Utilidad Pública" },
+  { year: "2023", file: "/docs/memoria-2023.pdf" },
+  { year: "2022", file: "/docs/memoria-2022.pdf" },
+  { year: "2021", file: "/docs/memoria-2021.pdf" },
+  { year: "2020", file: "/docs/memoria-2020.pdf" },
 ]
+
+function OutletLogo({ item }: { item: PressItem }) {
+  return (
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-background">
+      {item.logo ? (
+        <img
+          src={item.logo || "/placeholder.svg"}
+          alt={`Logo de ${item.outlet}`}
+          width={40}
+          height={40}
+          className="h-10 w-10 object-contain"
+          loading="lazy"
+        />
+      ) : (
+        <span className="text-xs font-bold text-foreground" aria-hidden="true">
+          {item.outlet.includes("RTVE") || item.outlet === "RNE" ? "RTVE" : item.outlet.slice(0, 3)}
+        </span>
+      )}
+    </div>
+  )
+}
 
 export function News() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const carouselRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLUListElement>(null)
 
-  const scrollToIndex = (index: number) => {
-    const newIndex = Math.max(0, Math.min(index, news.length - 1))
-    setCurrentIndex(newIndex)
-    if (carouselRef.current) {
-      const cardWidth = carouselRef.current.scrollWidth / news.length
-      carouselRef.current.scrollTo({
-        left: cardWidth * newIndex,
-        behavior: "smooth"
-      })
-    }
+  const scrollByCard = (direction: 1 | -1) => {
+    const track = trackRef.current
+    if (!track) return
+    const card = track.querySelector("li")
+    const step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth
+    track.scrollBy({ left: step * direction, behavior: "smooth" })
   }
-
-  const handlePrev = () => scrollToIndex(currentIndex - 1)
-  const handleNext = () => scrollToIndex(currentIndex + 1)
 
   return (
     <section id="noticias" className="py-20 bg-muted">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="label-text text-primary mb-4 block">Lo último en ReFood</span>
-          <h2 className="text-foreground mb-4">
-            Noticias y eventos
-          </h2>
+          <span className="label-text text-primary mb-4 block">Prensa</span>
+          <h2 className="text-foreground mb-4">ReFood en los medios</h2>
           <div className="divider-refood mx-auto" />
         </div>
 
-        {/* News Carousel */}
-        <div className="relative mb-16">
-          {/* Navigation Buttons */}
-          <button 
-            onClick={handlePrev}
-            disabled={currentIndex === 0}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 bg-background border border-border rounded-full p-2 shadow-md hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
-            aria-label="Ver anterior"
-          >
-            <ChevronLeft className="h-6 w-6 text-foreground" />
-          </button>
-          
-          <button 
-            onClick={handleNext}
-            disabled={currentIndex >= news.length - 1}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 bg-background border border-border rounded-full p-2 shadow-md hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed"
-            aria-label="Ver siguiente"
-          >
-            <ChevronRight className="h-6 w-6 text-foreground" />
-          </button>
-
-          {/* Carousel Container */}
-          <div 
-            ref={carouselRef}
-            className="overflow-hidden"
-          >
-            <div className="flex gap-6 transition-transform duration-300" style={{ transform: `translateX(-${currentIndex * (100 / 3)}%)` }}>
-              {news.map((item, index) => (
-                <article key={index} className="card-refood p-6 min-w-[calc(33.333%-16px)] flex-shrink-0">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className={`label-text ${item.type === "Evento" ? "text-accent-comunidad" : "text-primary"}`}>
-                      {item.type}
-                    </span>
-                    <span className="text-muted-foreground text-sm">•</span>
-                    <span className="text-muted-foreground text-sm normal-case">{item.date}</span>
-                  </div>
-                  <h4 className="text-foreground mb-2 normal-case">{item.title}</h4>
-                  <p className="text-foreground/60 text-sm mb-4 normal-case">{item.description}</p>
-                  {item.link && item.link !== "#" && (
-                    <Link href={item.link} className="text-primary font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
-                      Leer más <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center gap-2 mt-6">
-            {news.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => scrollToIndex(index)}
-                className={`w-2 h-2 rounded-full transition-colors ${index === currentIndex ? "bg-primary" : "bg-border"}`}
-                aria-label={`Ir a noticia ${index + 1}`}
-              />
-            ))}
-          </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              href="/prensa/"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors normal-case"
+        <div className="relative mb-10" role="region" aria-roledescription="carrusel" aria-label="ReFood en los medios">
+          <div className="mb-4 flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              className="rounded-full border border-border bg-background p-2 shadow-sm hover:bg-muted"
+              aria-label="Ver anterior"
             >
-              <Newspaper className="h-5 w-5" />
-              Ver ReFood en prensa y medios
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+              <ChevronLeft className="h-5 w-5 text-foreground" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              className="rounded-full border border-border bg-background p-2 shadow-sm hover:bg-muted"
+              aria-label="Ver siguiente"
+            >
+              <ChevronRight className="h-5 w-5 text-foreground" />
+            </button>
           </div>
+
+          <ul
+            ref={trackRef}
+            className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:thin]"
+          >
+            {pressItems.map((item) => (
+              <li
+                key={`${item.outlet}-${item.title}`}
+                className="card-refood flex w-[85%] shrink-0 snap-start flex-col p-6 sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+              >
+                <div className="mb-4 flex items-center gap-3">
+                  <OutletLogo item={item} />
+                  <div>
+                    <span className="label-text block text-primary">{item.outlet}</span>
+                    <span className="text-sm text-muted-foreground normal-case">{item.date}</span>
+                  </div>
+                </div>
+                <h3 className="mb-4 flex-1 text-base font-bold text-foreground normal-case">{item.title}</h3>
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline normal-case"
+                  >
+                    Ver publicación
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <span className="sr-only">(se abre en una pestaña nueva)</span>
+                  </a>
+                ) : (
+                  <p className="text-sm text-foreground/60 normal-case">{item.note}</p>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Memorias y Documentos Section */}
-        <div className="bg-background p-8 rounded-xl border border-border">
-          <div className="flex items-center gap-3 mb-8">
-            <FileText className="h-6 w-6 text-primary" />
+        <div className="mb-16 flex flex-col justify-between gap-4 rounded-xl border border-border bg-background p-6 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <Mail className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <h3 className="text-lg font-bold text-foreground normal-case">Contacto para medios de comunicación</h3>
+              <p className="text-sm text-foreground/70 normal-case">
+                ¿Eres periodista o medio y quieres cubrir nuestras rutas o entrevistar al equipo?
+              </p>
+            </div>
+          </div>
+          <a
+            href="mailto:comunicacion@refoodesp.org"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 normal-case"
+          >
+            comunicacion@refoodesp.org
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div id="memorias" className="scroll-mt-24 bg-background p-8 rounded-xl border border-border">
+          <div className="flex items-center gap-3 mb-2">
+            <FileText className="h-6 w-6 text-primary" aria-hidden="true" />
             <h3 className="text-foreground normal-case">Memorias y documentos</h3>
           </div>
-          
-          <div className="grid md:grid-cols-3 gap-6">
-            {memories.map((doc, index) => {
-              const cardContent = (
-                <>
-                  {doc.external ? (
-                    <Download className="h-5 w-5 text-primary group-hover:scale-110 transition-transform" />
-                  ) : (
-                    <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" />
-                  )}
-                  <div className="flex-1">
-                    <span className="text-foreground text-sm font-medium normal-case block">{doc.title}</span>
-                    <span className="label-text text-muted-foreground text-xs">{doc.type}</span>
-                  </div>
-                </>
-              )
-              const cardClassName = "flex items-center gap-3 p-4 bg-muted rounded-lg hover:bg-primary/10 transition-colors group"
+          <p className="text-muted-foreground text-sm mb-8 normal-case">
+            ReFood España (CIF G88486006) es una asociación declarada de Utilidad Pública desde 2024. Para
+            certificados o información financiera adicional, escribe a{" "}
+            <a href="mailto:financiacion@refoodesp.org" className="text-primary font-semibold hover:underline">
+              financiacion@refoodesp.org
+            </a>
+            .
+          </p>
 
-              return doc.external ? (
+          <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {memorias.map((doc) => (
+              <li key={doc.year}>
                 <a
-                  key={index}
-                  href={doc.link}
+                  href={doc.file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cardClassName}
+                  className="flex items-center gap-3 p-4 bg-muted rounded-lg hover:bg-primary/10 transition-colors group"
                 >
-                  {cardContent}
+                  <Download
+                    className="h-5 w-5 text-primary group-hover:scale-110 transition-transform"
+                    aria-hidden="true"
+                  />
+                  <span className="flex-1">
+                    <span className="text-foreground text-sm font-medium normal-case block">
+                      Memoria Anual {doc.year}
+                    </span>
+                    <span className="label-text text-muted-foreground text-xs">
+                      PDF{doc.highlight ? ` · ${doc.highlight}` : ""}
+                    </span>
+                  </span>
                 </a>
-              ) : (
-                <Link key={index} href={doc.link} className={cardClassName}>
-                  {cardContent}
-                </Link>
-              )
-            })}
-          </div>
-          
-          <p className="text-muted-foreground text-sm mt-6 normal-case text-center">
-            Consulta nuestras{" "}
-            <Link href="/memoria-anual/" className="text-primary font-semibold hover:underline">
-              memorias anuales (2020–2025)
-            </Link>{" "}
-            para conocer en detalle nuestro impacto y cuentas.
-          </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

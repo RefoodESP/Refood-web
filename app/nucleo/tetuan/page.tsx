@@ -277,7 +277,7 @@ export default function NucleoTetuanPage() {
               {/* CTA Cards */}
               <div className="space-y-4">
                 <Link 
-                  href="/quiero-hacer-rutas" 
+                  href="/quiero-hacer-rutas/?nucleo=tetuan#formulario" 
                   className="block p-6 bg-primary hover:bg-primary/90 transition-colors group"
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -294,7 +294,7 @@ export default function NucleoTetuanPage() {
                 </Link>
 
                 <Link 
-                  href="/quiero-colaborar" 
+                  href="/quiero-colaborar/?nucleo=tetuan#formulario" 
                   className="block p-6 border-2 border-border hover:border-primary transition-colors group"
                 >
                   <div className="flex items-center gap-3 mb-2">
