@@ -38,3 +38,11 @@ npx --yes wrangler deploy --dry-run
 ```
 
 Comprueba además que `out/_redirects`, `out/sitemap.xml`, `out/robots.txt`, `wrangler.jsonc`, `worker.ts` y las rutas esperadas existan tras el build.
+
+## Uso del repositorio y Git
+
+1. **Nunca trabajes directamente sobre `main`:** `main` despliega a producción. Salvo instrucción explícita en contra, trabaja en una rama corta desde un `main` actualizado (`feat/`, `fix/`, `content/`, `docs/`) y prepara Pull Requests pequeños y enfocados en un solo tema.
+2. **Repositorio público y secretos:** No incluyas claves API, `.env*`, `.dev.vars` ni datos personales de voluntarios o beneficiarios en código, commits o ejemplos.
+3. **Higiene de archivos:** No comitees artefactos generados (`out/`, `.next/`, `.wrangler/`, `*.tsbuildinfo`). Si sustituyes imágenes o PDFs en `public/`, elimina los obsoletos y verifica el límite de `25 MiB`.
+4. **Rutas eliminadas o renombradas:** Si quitas o mueves una página en `app/`, añade su redirección `301` en `public/_redirects` y actualiza `public/sitemap.xml` en el mismo PR.
+5. **Diffs generados por herramientas externas (v0, asistentes):** Antes de entregar un PR, revisa `next.config.mjs`, `package.json`, `public/_redirects` y confirma que no se hayan reintroducido Server Actions ni dependencias de Vercel.
