@@ -156,14 +156,13 @@ export function News() {
   return (
     <section id="noticias" className="py-20 bg-muted">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <span className="label-text text-primary mb-4 block">Prensa</span>
-          <h2 className="text-foreground mb-4">ReFood en los medios</h2>
-          <div className="divider-refood mx-auto" />
-        </div>
-
-        <div className="relative mb-10" role="region" aria-roledescription="carrusel" aria-label="ReFood en los medios">
-          <div className="mb-4 flex justify-end gap-2">
+        <div className="mb-8 flex flex-col items-center gap-6 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
+          <div>
+            <span className="label-text text-primary mb-4 block">Prensa</span>
+            <h2 className="text-foreground mb-4">ReFood en los medios</h2>
+            <div className="divider-refood mx-auto sm:mx-0" />
+          </div>
+          <div className="flex gap-2">
             <button
               type="button"
               onClick={() => scrollByCard(-1)}
@@ -181,7 +180,9 @@ export function News() {
               <ChevronRight className="h-5 w-5 text-foreground" />
             </button>
           </div>
+        </div>
 
+        <div className="relative mb-12" role="region" aria-roledescription="carrusel" aria-label="ReFood en los medios">
           <ul
             ref={trackRef}
             className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:thin]"
@@ -189,52 +190,64 @@ export function News() {
             {pressItems.map((item) => (
               <li
                 key={`${item.outlet}-${item.title}`}
-                className="card-refood flex w-[85%] shrink-0 snap-start flex-col p-6 sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+                className="card-refood flex w-[85%] shrink-0 snap-start flex-col gap-3 p-5 sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
               >
-                <div className="mb-4 flex items-center gap-3">
+                <div className="flex items-center gap-3">
                   <OutletLogo item={item} />
                   <div>
                     <span className="label-text block text-primary">{item.outlet}</span>
                     <span className="text-sm text-muted-foreground normal-case">{item.date}</span>
                   </div>
                 </div>
-                <h3 className="mb-4 flex-1 text-base font-bold text-foreground normal-case">{item.title}</h3>
+                <h3 className="font-sans text-base font-semibold leading-snug tracking-normal text-foreground normal-case">
+                  {item.title}
+                </h3>
                 {item.url ? (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline normal-case"
+                    className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline normal-case"
                   >
                     Ver publicación
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     <span className="sr-only">(se abre en una pestaña nueva)</span>
                   </a>
                 ) : (
-                  <p className="text-sm text-foreground/60 normal-case">{item.note}</p>
+                  <p className="mt-auto text-sm text-foreground/60 normal-case">{item.note}</p>
                 )}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="mb-16 flex flex-col justify-between gap-4 rounded-xl border border-border bg-background p-6 sm:flex-row sm:items-center">
-          <div className="flex items-start gap-3">
-            <Mail className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
-            <div>
-              <h3 className="text-lg font-bold text-foreground normal-case">Contacto para medios de comunicación</h3>
-              <p className="text-sm text-foreground/70 normal-case">
-                ¿Eres periodista o medio y quieres cubrir nuestras rutas o entrevistar al equipo?
-              </p>
-            </div>
+        <div className="mb-16 grid items-center gap-8 md:grid-cols-2">
+          <div className="relative aspect-[3/2] overflow-hidden">
+            <img
+              src="/images/medios/entrevista-radio.jpg"
+              alt="Voluntario de ReFood sonriendo durante una entrevista de radio en la calle"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
           </div>
-          <a
-            href="mailto:comunicacion@refoodesp.org"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 normal-case"
-          >
-            comunicacion@refoodesp.org
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <div className="border-l-4 border-primary pl-6">
+            <span className="label-text text-primary mb-3 flex items-center gap-2">
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Contacto para medios
+            </span>
+            <h3 className="text-foreground mb-3">¿Quieres contar nuestra historia?</h3>
+            <p className="text-foreground/70 mb-5 normal-case">
+              Si eres periodista o trabajas en un medio y quieres cubrir nuestras rutas, visitar un núcleo o
+              entrevistar al equipo, escríbenos y te responderemos lo antes posible.
+            </p>
+            <a
+              href="mailto:comunicacion@refoodesp.org"
+              className="inline-flex items-center gap-2 text-lg font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary normal-case"
+            >
+              comunicacion@refoodesp.org
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div id="memorias" className="scroll-mt-24 bg-background p-8 rounded-xl border border-border">
@@ -258,8 +271,17 @@ export function News() {
                   href={doc.file}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-4 bg-muted rounded-lg hover:bg-primary/10 transition-colors group"
+                  className="group block overflow-hidden rounded-lg bg-muted transition-colors hover:bg-primary/10"
                 >
+                  <div className="flex aspect-[16/9] items-center justify-center overflow-hidden bg-foreground/5">
+                    <img
+                      src={`/images/memorias/memoria-${doc.year}.jpg`}
+                      alt={`Portada de la Memoria Anual ${doc.year}`}
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex items-center gap-3 p-4">
                   <Download
                     className="h-5 w-5 text-primary group-hover:scale-110 transition-transform"
                     aria-hidden="true"
@@ -272,6 +294,7 @@ export function News() {
                       PDF{doc.highlight ? ` · ${doc.highlight}` : ""}
                     </span>
                   </span>
+                  </div>
                 </a>
               </li>
             ))}
