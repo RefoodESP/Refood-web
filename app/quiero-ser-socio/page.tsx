@@ -59,7 +59,7 @@ export default function QuieroSerSocioPage() {
                   <Heart className="h-6 w-6 text-primary shrink-0" />
                   <div>
                     <span className="font-bold text-foreground block">Contribución</span>
-                    <span className="text-foreground/70 normal-case block">Cuota mensual desde 6 euros (deducible en el IRPF por Utilidad Pública)</span>
+                    <span className="text-foreground/70 normal-case block">Cuota mensual desde 10 euros (deducible en el IRPF por Utilidad Pública)</span>
                     <a
                       href="mailto:socios@refoodesp.org"
                       className="text-primary text-sm underline normal-case mt-1 inline-block"
