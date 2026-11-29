@@ -71,10 +71,11 @@ export default function NucleoPanBenditoPage() {
               
               <div className="prose prose-lg max-w-none">
                 <p className="text-foreground/70 mb-6 normal-case text-lg">
-                  Tras la puesta en marcha del núcleo de Tetuán en 2019, Refood España se propuso 
-                  llevar el modelo a otros barrios de Madrid, manteniendo la misma idea que en 
-                  Portugal: que cada núcleo nazca en un barrio concreto y salga adelante gracias 
-                  a sus propios vecinos, comercios y familias.
+                  Tras la puesta en marcha del núcleo de Tetuán en 2019, fue el propio barrio de 
+                  Pan Bendito quien se puso en contacto con Refood España para llevar el modelo a 
+                  sus calles. Refood España acompañó y dio apoyo al proceso, fiel a su idea de 
+                  proyectos locales y autosostenidos: que cada núcleo nazca en un barrio concreto 
+                  y salga adelante gracias a sus propios vecinos, comercios y familias.
                 </p>
 
                 <p className="text-foreground/70 mb-6 normal-case">
