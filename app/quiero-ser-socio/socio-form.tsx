@@ -14,7 +14,7 @@ export function SocioForm() {
     return (
       <FormSuccess
         title="¡Gracias por hacerte socio/a!"
-        message="Hemos recibido tu solicitud de alta. El equipo de socios la tramitará y te enviará la confirmación con los detalles de tu domiciliación por email."
+        message="Hemos recibido tu solicitud de alta. Te hemos enviado un email de confirmación con las instrucciones para programar tu transferencia mensual a ReFood."
         whatsappme={state.whatsappme}
         whatsappLabel="Escribir al equipo de socios"
         mailtoUrl={state.mailtoUrl}
@@ -103,38 +103,33 @@ export function SocioForm() {
           />
         </div>
 
-        <div>
-          <label htmlFor="cuota" className="block text-foreground font-semibold mb-2">
-            Cuota mensual *
-          </label>
-          <select
-            id="cuota"
-            name="cuota"
-            required
-            className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary outline-none transition-colors"
-          >
-            <option value="">Selecciona una cuota</option>
-            <option value="6">6 euros/mes</option>
-            <option value="10">10 euros/mes</option>
-            <option value="15">15 euros/mes</option>
-            <option value="20">20 euros/mes</option>
-            <option value="otra">Otra cantidad</option>
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="iban" className="block text-foreground font-semibold mb-2">
-            IBAN para domiciliación *
-          </label>
-          <input
-            type="text"
-            id="iban"
-            name="iban"
-            required
-            className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary outline-none transition-colors"
-            placeholder="ES00 0000 0000 0000 0000 0000"
-          />
-        </div>
+        <section aria-labelledby="transferencia-titulo" className="bg-background border-l-4 border-primary p-5">
+          <h3 id="transferencia-titulo" className="text-foreground text-lg normal-case mb-3">
+            Cómo hacer tu aportación mensual
+          </h3>
+          <p className="text-foreground/70 normal-case text-sm mb-3">
+            Tras enviar el formulario, programa una transferencia periódica desde tu banco:
+          </p>
+          <ol className="list-decimal pl-5 space-y-2 text-foreground/80 normal-case text-sm">
+            <li>
+              En tu banca online o app, entra en «Transferencias» y elige «Transferencia periódica» (o
+              «programada»).
+            </li>
+            <li>
+              Beneficiario: <strong>Asociación ReFood España</strong>
+              <br />
+              IBAN: <span className="font-mono font-semibold">ES86 0049 6976 2524 1003 8471</span>
+            </li>
+            <li>Importe: 10 euros o la cantidad que prefieras. Periodicidad: mensual.</li>
+            <li>
+              Concepto: <strong>Socio ReFood - tu nombre</strong>
+            </li>
+            <li>Elige la fecha de inicio y confirma. Puedes cambiarla o cancelarla cuando quieras.</li>
+          </ol>
+          <p className="text-foreground/60 normal-case text-xs mt-3">
+            Te enviaremos estas instrucciones también por email.
+          </p>
+        </section>
 
         <div className="flex items-start gap-3">
           <input type="checkbox" id="privacidad" name="privacidad" required className="mt-1" />
