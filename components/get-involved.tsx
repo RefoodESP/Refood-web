@@ -1,5 +1,5 @@
-import Image from "next/image"
 import Link from "next/link"
+import { PhotoGallery } from "@/components/photo-gallery"
 import { Clock, Calendar, Users, Briefcase, Crown, Mail } from "lucide-react"
 
 export function GetInvolved() {
@@ -173,41 +173,7 @@ export function GetInvolved() {
           </div>
         </div>
 
-        {/* Image Gallery */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="aspect-square relative overflow-hidden" style={{ borderRadius: 0 }}>
-            <Image
-              src="/images/galeria-alfonso-puras.jpg"
-              alt="Voluntario con delantal de colaborador de ReFood"
-              fill
-              className="object-cover border-0"
-            />
-          </div>
-          <div className="aspect-square relative overflow-hidden" style={{ borderRadius: 0 }}>
-            <Image
-              src="/images/galeria-cargando-alimentos.jpg"
-              alt="Voluntario cargando alimentos"
-              fill
-              className="object-cover border-0"
-            />
-          </div>
-          <div className="aspect-square relative overflow-hidden" style={{ borderRadius: 0 }}>
-            <Image
-              src="/images/galeria-voluntariado-3.jpg"
-              alt="Voluntaria distribuyendo comida en recipientes azules"
-              fill
-              className="object-cover border-0 object-top"
-            />
-          </div>
-          <div className="aspect-square relative overflow-hidden" style={{ borderRadius: 0 }}>
-            <Image
-              src="/images/galeria-voluntariado-4.jpg"
-              alt="Voluntaria repartiendo alimentos en contenedores"
-              fill
-              className="object-cover border-0"
-            />
-          </div>
-        </div>
+        <PhotoGallery />
       </div>
     </section>
   )

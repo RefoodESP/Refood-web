@@ -15,7 +15,7 @@ export function Colabora() {
         </div>
 
         {/* Collaboration Options */}
-        <div className="grid md:grid-cols-3 gap-8 mb-20">
+        <div className="grid md:grid-cols-3 gap-8">
           {/* Food Donors */}
           <div className="card-refood p-8 flex flex-col h-full">
             <div className="flex items-center gap-4 mb-6">
