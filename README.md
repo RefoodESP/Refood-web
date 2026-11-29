@@ -8,7 +8,7 @@ Sitio web estático de **ReFood España** (Asociación declarada de Utilidad Pú
 - **Activos propios:** Imágenes optimizadas en `public/images/` y PDFs oficiales comprimidos (`< 10 MiB` cada uno) en `public/docs/`.
 - **Formularios sin servidor Node persistente:** Todos los formularios (`contact`, `rutas`, `equipo`, `socio`, `donante`, `donacion`, `alianza`, `ayuda`, `nucleo`) envían un `POST` JSON a `/api/submit-form` (`functions/api/submit-form.ts`, reutilizado directamente por `worker.ts` en Cloudflare Workers).
   - La función consulta la hoja de cálculo pública de contactos configurada en `CONTACT_SHEET_ID` para enrutar cada formulario al responsable correspondiente (con fallback por defecto a `Refood / Informacion`).
-  - Si existe `BREVO_API_KEY` o `RESEND_API_KEY`, envía el correo transaccional; en caso contrario (o si no hay claves configuradas), devuelve un enlace `mailto:` y el enlace de WhatsApp al navegador para que la persona complete el envío manualmente sin perder su mensaje.
+  - Si existe `BREVO_API_KEY` o `RESEND_API_KEY`, envía el correo transaccional al equipo y un correo de confirmación a la persona que rellena el formulario; en caso contrario (o si no hay claves configuradas), devuelve un enlace `mailto:` al navegador para que la persona complete el envío manualmente sin perder su mensaje.
 - **Redirecciones SEO:** `public/_redirects` conserva redirecciones `301` desde las antiguas URLs y PDFs de WordPress.
 
 ## Desarrollo local
