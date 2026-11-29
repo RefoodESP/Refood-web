@@ -27,7 +27,7 @@ No modifiques ni inventes datos bancarios, fiscales o registrales sin verificaci
 - **Domicilio social:** C/ Capitán Blanco Argibay 114, Lc Ext, 28029 Madrid
 - **IBAN donaciones:** `ES86 0049 6976 2524 1003 8471`
 - **Bizum ONG:** `11800`
-- **Cuota mínima de socios:** `6 euros/mes`
+- **Cuota mínima de socios:** `10 euros/mes` (pago por transferencia periódica, sin domiciliación)
 
 ## Verificación antes de finalizar cambios
 

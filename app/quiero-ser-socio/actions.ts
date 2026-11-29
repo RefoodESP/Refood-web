@@ -9,11 +9,9 @@ export async function submitSocioForm(
   const nombre = (formData.get("nombre") as string)?.trim()
   const email = (formData.get("email") as string)?.trim()
   const dni = (formData.get("dni") as string)?.trim()
-  const cuota = (formData.get("cuota") as string)?.trim()
-  const iban = (formData.get("iban") as string)?.trim()
   const privacidad = formData.get("privacidad")
 
-  if (!nombre || !email || !dni || !cuota || !iban) {
+  if (!nombre || !email || !dni) {
     return { status: "error", message: "Por favor, completa todos los campos obligatorios." }
   }
   if (!privacidad) {

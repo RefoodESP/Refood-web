@@ -1,6 +1,14 @@
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft, MapPin, Clock, Calendar, Users, Store, Heart, ArrowRight } from "lucide-react"
+const donors = [
+  { name: "Centro de Mayores La Rosaleda", type: "Centro de mayores" },
+  { name: "Colegio Escolapias Carabanchel", type: "Colegio" },
+  { name: "Colegio Santa Beatriz de Silva", type: "Colegio" },
+  { name: "Colegio Vedruna Carabanchel", type: "Colegio" },
+  { name: "Colegio Salesianos", type: "Colegio" },
+]
+
 export default function NucleoPanBenditoPage() {
   return (
     <main className="min-h-screen bg-background">
@@ -38,15 +46,15 @@ export default function NucleoPanBenditoPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-3 gap-8 text-center">
             <div>
-              <span className="stat-number text-3xl text-primary">4</span>
-              <span className="block text-background/70 text-sm mt-1 normal-case">Comercios colaboradores</span>
+              <span className="stat-number text-3xl text-primary">6</span>
+              <span className="block text-background/70 text-sm mt-1 normal-case">Rutas de rescate</span>
             </div>
             <div>
-              <span className="stat-number text-3xl text-primary">16</span>
+              <span className="stat-number text-3xl text-primary">20</span>
               <span className="block text-background/70 text-sm mt-1 normal-case">Familias beneficiarias</span>
             </div>
             <div>
-              <span className="stat-number text-3xl text-primary">28</span>
+              <span className="stat-number text-3xl text-primary">25</span>
               <span className="block text-background/70 text-sm mt-1 normal-case">Voluntarios activos</span>
             </div>
           </div>
@@ -63,87 +71,50 @@ export default function NucleoPanBenditoPage() {
               
               <div className="prose prose-lg max-w-none">
                 <p className="text-foreground/70 mb-6 normal-case text-lg">
-                  Pan Bendito es un barrio del distrito de Carabanchel, en el sur de Madrid. 
-                  Un barrio obrero con una fuerte identidad vecinal y una larga tradición de 
-                  solidaridad y organización comunitaria.
+                  Tras la puesta en marcha del núcleo de Tetuán en 2019, fue el propio barrio de 
+                  Pan Bendito quien se puso en contacto con Refood España para llevar el modelo a 
+                  sus calles. Refood España acompañó y dio apoyo al proceso, fiel a su idea de 
+                  proyectos locales y autosostenidos: que cada núcleo nazca en un barrio concreto 
+                  y salga adelante gracias a sus propios vecinos, comercios y familias.
+                </p>
+
+                <p className="text-foreground/70 mb-6 normal-case">
+                  Pan Bendito, en el distrito de <strong>Carabanchel</strong>, al sur de Madrid, es 
+                  un barrio con una fuerte identidad vecinal y una larga tradición de organización 
+                  comunitaria. Allí encontró el proyecto el terreno ideal para su segundo núcleo 
+                  en España.
                 </p>
 
                 <div className="my-8 p-6 bg-primary/10 border-l-4 border-primary">
                   <p className="text-foreground font-semibold normal-case mb-0">
-                    En 2022, tras consolidar las operaciones en Tetuán, ReFood España decidió 
-                    dar el salto y abrir un segundo núcleo. Pan Bendito fue el lugar elegido 
-                    por su tejido asociativo y la necesidad detectada en el barrio.
+                    En 2022, Teresa, profesora de la Universidad Complutense de Madrid, se pone en 
+                    contacto con Refood España y, junto a otros vecinos y vecinas activos del barrio 
+                    y del mundo del asociacionismo, pone en marcha Refood Pan Bendito.
                   </p>
                 </div>
 
                 <p className="text-foreground/70 mb-6 normal-case">
-                  El núcleo de Pan Bendito nació con la experiencia acumulada de Tetuán. 
-                  Los voluntarios pioneros del primer núcleo acompañaron el proceso de apertura, 
-                  compartiendo aprendizajes y ayudando a formar al nuevo equipo.
+                  El centro de mayores <strong>La Rosaleda</strong> se ofreció a colaborar desde 
+                  el primer momento como donante. Se buscó un local para el reparto, se fijaron 
+                  los martes como día de actividad y se impartieron cursos de manipulación de 
+                  alimentos a todas las personas participantes.
                 </p>
 
                 <p className="text-foreground/70 mb-6 normal-case">
-                  Hoy, el núcleo de Pan Bendito opera de forma autónoma, con su propio equipo 
-                  de voluntarios y sus propios comercios colaboradores. Aunque más pequeño que 
-                  Tetuán, demuestra que el modelo ReFood es replicable y escalable.
-                </p>
-
-                <h3 className="text-foreground mb-4 mt-8">El barrio de Pan Bendito</h3>
-
-                <p className="text-foreground/70 mb-6 normal-case">
-                  Pan Bendito forma parte del distrito de Carabanchel, uno de los más poblados 
-                  de Madrid. Es un barrio con una mezcla de población tradicional y nuevos 
-                  vecinos, con una fuerte presencia de familias trabajadoras.
+                  Desde el principio se tomó una decisión clave: involucrar a las familias 
+                  receptoras como parte activa del proyecto, tanto en la recogida de las 
+                  donaciones como en el reparto en el local. Hasta diciembre de 2022 se 
+                  realizó un periodo de prueba con personas de confianza.
                 </p>
 
                 <p className="text-foreground/70 mb-6 normal-case">
-                  El barrio cuenta con un activo tejido asociativo: asociaciones vecinales, 
-                  grupos culturales, iniciativas solidarias... ReFood se integra en esta red, 
-                  colaborando con otras entidades para maximizar el impacto.
+                  A principios de 2023 la evaluación fue muy satisfactoria: las familias 
+                  valoraban especialmente sentirse integradas, como &ldquo;una gran familia&rdquo;. 
+                  Se decidió abrir el proyecto al resto del barrio y se sumaron nuevos donantes 
+                  como el Colegio Vedruna Carabanchel, la Panadería &ldquo;Madre mía&rdquo;, el 
+                  catering El Sitio de tu Recreo, el Colegio Santa Beatriz de Silva y el 
+                  Colegio Escolapias Carabanchel.
                 </p>
-
-                <p className="text-foreground/70 mb-6 normal-case">
-                  La idiosincrasia del barrio, su carácter acogedor y su tradición de 
-                  solidaridad entre vecinos, han sido fundamentales para el éxito del núcleo. 
-                  Aquí, como en Tetuán, la comunidad es el verdadero motor del proyecto.
-                </p>
-              </div>
-
-              {/* Growth Vision */}
-              <div className="mt-12 p-8 bg-foreground text-background">
-                <h3 className="text-primary mb-4">Un núcleo en crecimiento</h3>
-                <p className="text-background/80 normal-case mb-6">
-                  Pan Bendito es todavía un núcleo joven, pero con un enorme potencial de 
-                  crecimiento. Estamos trabajando para ampliar la red de comercios colaboradores 
-                  y llegar a más familias del barrio.
-                </p>
-                <p className="text-background/80 normal-case mb-0">
-                  Si vives o trabajas en Pan Bendito, Carabanchel o alrededores, te invitamos 
-                  a conocernos y formar parte de este proyecto. Cada persona suma.
-                </p>
-              </div>
-
-              {/* Gallery */}
-              <div className="mt-12">
-                <h3 className="text-foreground mb-6">El día a día</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="aspect-video relative overflow-hidden">
-                    <Image
-                      src="/images/nucleo-pan-bendito.jpg"
-                      alt="Voluntarios en Pan Bendito"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="aspect-video relative overflow-hidden">
-                    <Image
-                      src="/images/pan-bendito-dia-2.jpg"
-                      alt="Equipo de voluntarios"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
               </div>
 
               {/* Timeline */}
@@ -156,7 +127,7 @@ export default function NucleoPanBenditoPage() {
                     </div>
                     <div className="flex-1 p-4 bg-muted">
                       <p className="text-foreground/70 normal-case mb-0">
-                        Apertura del núcleo de Pan Bendito, el segundo de ReFood España
+                        Septiembre: nace Refood Pan Bendito. Periodo de prueba hasta diciembre
                       </p>
                     </div>
                   </div>
@@ -166,20 +137,72 @@ export default function NucleoPanBenditoPage() {
                     </div>
                     <div className="flex-1 p-4 bg-muted">
                       <p className="text-foreground/70 normal-case mb-0">
-                        Consolidación del equipo de voluntarios y primeros comercios estables
+                        Apertura al barrio y nuevos donantes. Primer curso: más de 1.000 kg 
+                        rescatados y 15 familias atendidas
                       </p>
                     </div>
                   </div>
                   <div className="flex gap-4">
                     <div className="w-20 shrink-0">
-                      <span className="stat-number text-xl">2024</span>
+                      <span className="stat-number text-xl">2026</span>
                     </div>
                     <div className="flex-1 p-4 bg-muted">
                       <p className="text-foreground/70 normal-case mb-0">
-                        Crecimiento sostenido: más familias atendidas, más voluntarios activos
+                        Curso 2025-2026: 1.340 kg rescatados, más de 20 familias 
+                        atendidas y 25 personas voluntarias
                       </p>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              {/* Gallery */}
+              <div className="mt-12">
+                <h3 className="text-foreground mb-6">El día a día</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="col-span-2 aspect-video relative overflow-hidden">
+                    <Image
+                      src="/images/pan-bendito-voluntarias.jpg"
+                      alt="Dos voluntarias con delantal y gorro junto a los tuppers de comida rescatada en el local de Pan Bendito"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="aspect-video relative overflow-hidden">
+                    <Image
+                      src="/images/pan-bendito-reparto.jpg"
+                      alt="Tuppers con comida rescatada preparados con el nombre de cada familia en el local de Pan Bendito"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="aspect-video relative overflow-hidden">
+                    <Image
+                      src="/images/pan-bendito-preparacion.jpg"
+                      alt="Voluntarias organizando los tuppers de comida antes del reparto a las familias"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Nuestros colaboradores */}
+              <div className="mt-12">
+                <h3 className="text-foreground mb-6">Nuestros colaboradores</h3>
+                <p className="text-foreground/70 mb-8 normal-case">
+                  Gracias a los colegios y entidades del barrio que donan cada semana la comida 
+                  que les sobra, el núcleo de Pan Bendito puede llegar a más familias. Estos son 
+                  los colaboradores que hacen posible nuestro día a día.
+                </p>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {donors.map((donor) => (
+                    <div key={donor.name} className="bg-muted p-4 text-center">
+                      <span className="font-semibold text-foreground text-sm normal-case">{donor.name}</span>
+                      <span className="label-text text-primary block mt-1">{donor.type}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -207,7 +230,8 @@ export default function NucleoPanBenditoPage() {
                     <div>
                       <span className="font-bold text-foreground block">Horario de operaciones</span>
                       <span className="text-foreground/70 text-sm normal-case">
-                        Tardes (horario variable)
+                        Rescate: 15:00 - 16:00<br />
+                        Reparto: 18:30 - 20:00
                       </span>
                     </div>
                   </div>
@@ -217,7 +241,8 @@ export default function NucleoPanBenditoPage() {
                     <div>
                       <span className="font-bold text-foreground block">Días de operación</span>
                       <span className="text-foreground/70 text-sm normal-case">
-                        2 días por semana
+                        Rescate martes y jueves<br />
+                        Reparto los martes
                       </span>
                     </div>
                   </div>
@@ -227,7 +252,7 @@ export default function NucleoPanBenditoPage() {
               {/* CTA Cards */}
               <div className="space-y-4">
                 <Link 
-                  href="/quiero-hacer-rutas" 
+                  href="/quiero-hacer-rutas/?nucleo=pan-bendito#formulario" 
                   className="block p-6 bg-primary hover:bg-primary/90 transition-colors group"
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -244,7 +269,7 @@ export default function NucleoPanBenditoPage() {
                 </Link>
 
                 <Link 
-                  href="/quiero-colaborar" 
+                  href="/quiero-colaborar/?nucleo=pan-bendito#formulario" 
                   className="block p-6 border-2 border-border hover:border-primary transition-colors group"
                 >
                   <div className="flex items-center gap-3 mb-2">
