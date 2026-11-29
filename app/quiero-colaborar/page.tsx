@@ -93,7 +93,7 @@ export default function QuieroColaborarPage() {
             </div>
 
             {/* Form Column */}
-            <div>
+            <div id="formulario" className="scroll-mt-24">
               <DonanteForm />
             </div>
           </div>

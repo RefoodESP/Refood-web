@@ -3,11 +3,14 @@
 import { useActionState } from "react"
 import { submitDonanteForm, type DonanteFormState } from "./actions"
 import { FormSuccess } from "@/components/form-success"
+import { PrivacyNotice } from "@/components/privacy-notice"
+import { useNucleoParam } from "@/hooks/use-nucleo-param"
 
 const initialState: DonanteFormState = { status: "idle" }
 
 export function DonanteForm() {
   const [state, formAction, isPending] = useActionState(submitDonanteForm, initialState)
+  const [nucleo, setNucleo] = useNucleoParam()
 
   if (state.status === "success") {
     return (
@@ -76,6 +79,8 @@ export function DonanteForm() {
             id="nucleo"
             name="nucleo"
             required
+            value={nucleo}
+            onChange={(e) => setNucleo(e.target.value)}
             className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary outline-none transition-colors"
           >
             <option value="">Selecciona un núcleo</option>
@@ -165,6 +170,8 @@ export function DonanteForm() {
             placeholder="¿Qué tipo de productos sueles tener de excedente?"
           />
         </div>
+
+        <PrivacyNotice />
 
         <button type="submit" disabled={isPending} className="btn-refood w-full justify-center disabled:opacity-60">
           {isPending ? "Enviando..." : "Enviar solicitud"}

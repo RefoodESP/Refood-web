@@ -20,10 +20,19 @@ type FormType =
 type ContactRow = {
   nucleo: string
   label: string
-  contacto: string
-  whatsappme: string
   email: string
 }
+
+type Confirmation = {
+  to: string
+  name: string
+  subject: string
+  heading: string
+  intro: string
+  extraHtml?: string
+}
+
+const SOCIO_IBAN = "ES86 0049 6976 2524 1003 8471"
 
 type EmailField = { label: string; value: string }
 
@@ -182,9 +191,7 @@ async function fetchContactRows(sheetId: string): Promise<ContactRow[]> {
   return rows.slice(1).map((r) => ({
     nucleo: (r[0] || "").trim(),
     label: (r[1] || "").trim(),
-    contacto: (r[2] || "").trim(),
-    whatsappme: (r[3] || "").trim(),
-    email: (r[4] || "").trim(),
+    email: (r[2] || "").trim(),
   }))
 }
 
@@ -199,27 +206,21 @@ async function resolveContact(
   nucleo: string,
   label: string,
   fallbackEmail: string,
-): Promise<{ email: string; whatsappme: string }> {
+): Promise<{ email: string }> {
   try {
     const rows = await fetchContactRows(sheetId)
     const exact = findContact(rows, nucleo, label)
     if (exact?.email) {
-      return { email: exact.email, whatsappme: exact.whatsappme }
+      return { email: exact.email }
     }
     const general = findContact(rows, "Refood", "Informacion")
     if (general?.email) {
-      return { email: general.email, whatsappme: general.whatsappme }
+      return { email: general.email }
     }
   } catch (err) {
     console.warn("Google Sheet lookup failed, using fallback contact:", err)
   }
-  return { email: fallbackEmail, whatsappme: "" }
-}
-
-function buildWhatsappLink(whatsappme: string, prefill: string): string {
-  if (!whatsappme) return ""
-  const sep = whatsappme.includes("?") ? "&" : "?"
-  return `${whatsappme}${sep}text=${encodeURIComponent(prefill)}`
+  return { email: fallbackEmail }
 }
 
 function buildMailtoUrl(to: string, subject: string, fields: EmailField[], message?: string): string {
@@ -273,7 +274,12 @@ function buildHtml(params: {
   intro: string
   fields: EmailField[]
   message?: string
+  extraHtml?: string
+  footer?: string
 }): string {
+  const footer =
+    params.footer ||
+    "Este mensaje se ha generado automáticamente desde el formulario de la web de ReFood España. Responde directamente a este correo para contactar con la persona interesada."
   const rows = params.fields
     .map(
       (f) => `
@@ -321,11 +327,12 @@ function buildHtml(params: {
                   ${rows}
                 </table>
                 ${messageBlock}
+                ${params.extraHtml || ""}
               </td>
             </tr>
             <tr>
               <td style="padding:20px 32px;background:${BRAND.bg};border-top:1px solid ${BRAND.border};">
-                <p style="margin:0;font-size:12px;color:${BRAND.muted};line-height:1.5;">Este mensaje se ha generado automáticamente desde el formulario de la web de ReFood España. Responde directamente a este correo para contactar con la persona interesada.</p>
+                <p style="margin:0;font-size:12px;color:${BRAND.muted};line-height:1.5;">${escapeHtml(footer)}</p>
               </td>
             </tr>
           </table>
@@ -334,6 +341,25 @@ function buildHtml(params: {
     </table>
   </body>
 </html>`
+}
+
+function buildTransferInstructionsHtml(nombre: string): string {
+  const steps = [
+    "Entra en la banca online o la app de tu banco y busca «Transferencias» › «Transferencia periódica» (o «programada»).",
+    `Beneficiario: Asociación ReFood España. IBAN: ${SOCIO_IBAN}.`,
+    "Importe: 10 euros o la cantidad que elijas. Periodicidad: mensual.",
+    `Concepto: Socio ReFood - ${nombre}.`,
+    "Elige la fecha de inicio y confirma. Puedes modificarla o cancelarla cuando quieras desde tu banco.",
+  ]
+  const items = steps
+    .map((s) => `<li style="margin:0 0 8px;font-size:15px;color:${BRAND.dark};line-height:1.6;">${escapeHtml(s)}</li>`)
+    .join("")
+  return `
+      <div style="margin-top:24px;padding:16px 20px;background:${BRAND.bg};border-left:4px solid ${BRAND.yellow};">
+        <div style="font-size:12px;color:${BRAND.muted};text-transform:uppercase;letter-spacing:0.05em;font-weight:700;margin-bottom:10px;">Cómo programar la transferencia</div>
+        <ol style="margin:0;padding-left:20px;">${items}</ol>
+        <p style="margin:12px 0 0;font-size:13px;color:${BRAND.muted};line-height:1.5;">Tu cuota es deducible en el IRPF. Te enviaremos el certificado fiscal anual con tu DNI/NIE.</p>
+      </div>`
 }
 
 function parseFromIdentity(fromRaw: string): { name: string; email: string } {
@@ -353,14 +379,11 @@ async function deliverEmail(
     to: string
     replyTo?: string
     subject: string
-    heading: string
-    intro: string
-    fields: EmailField[]
-    message?: string
+    html: string
   },
 ): Promise<{ ok: true; delivery: "email" | "fallback" } | { ok: false; error: string }> {
   const fromRaw = env.EMAIL_FROM || DEFAULT_FROM
-  const html = buildHtml(params)
+  const html = params.html
 
   if (env.BREVO_API_KEY) {
     const sender = parseFromIdentity(fromRaw)
@@ -443,7 +466,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
   let intro = ""
   let fields: EmailField[] = []
   let message = ""
-  let whatsappPrefill = ""
+  let confirmation: Confirmation | null = null
   let extra: { nextDate?: string; dayLabel?: string } = {}
 
   switch (formType) {
@@ -465,7 +488,13 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Asunto", value: subjectInput },
       ]
       message = msg
-      whatsappPrefill = `Hola, soy ${name}. Os he escrito a través del formulario de contacto de la web (${subjectInput}).`
+      confirmation = {
+        to: email,
+        name,
+        subject: "Hemos recibido tu mensaje",
+        heading: `Gracias por escribirnos, ${name}`,
+        intro: "Hemos recibido tu mensaje y te responderemos lo antes posible. Este es un resumen de lo que nos has enviado:",
+      }
       break
     }
 
@@ -488,9 +517,16 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         return jsonResponse({ status: "error", message: "El núcleo seleccionado no es válido." }, 400)
       }
       const { nextDate } = getNextDateForWeekday(dayConfig.weekday)
-      lookupNucleo = nucleoLabel
-      lookupLabel = dayConfig.label
+      lookupNucleo = "Refood"
+      lookupLabel = "Voluntarios"
       replyTo = email
+      confirmation = {
+        to: email,
+        name: nombre,
+        subject: "Hemos recibido tu inscripción para hacer rutas",
+        heading: `¡Gracias por sumarte a las rutas, ${nombre}!`,
+        intro: `Te has inscrito para hacer rutas los ${dayConfig.label} en ${nucleoLabel}. Tu primer día previsto es el ${nextDate}. El equipo de voluntariado se pondrá en contacto contigo para confirmar la hora y el punto de encuentro.`,
+      }
       subject = `Nuevo voluntario de rutas — ${nucleoLabel}, ${dayConfig.label}: ${nombre}`
       heading = `Nuevo voluntario para rutas (${nucleoLabel} — ${dayConfig.label})`
       intro = `Se ha inscrito una nueva persona para hacer rutas los ${dayConfig.label} en ${nucleoLabel}. Su primer día previsto es el ${nextDate}.`
@@ -503,7 +539,6 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Primer día previsto", value: nextDate },
       ]
       message = msg
-      whatsappPrefill = `Hola, soy ${nombre}. Acabo de inscribirme para hacer rutas los ${dayConfig.label} en ${nucleoLabel}.`
       extra = { nextDate, dayLabel: dayConfig.label }
       break
     }
@@ -532,7 +567,13 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Área de interés", value: areaLabel },
       ]
       message = motivacion
-      whatsappPrefill = `Hola, soy ${nombre}. Me gustaría unirme al equipo de gestión de ReFood (${areaLabel}).`
+      confirmation = {
+        to: email,
+        name: nombre,
+        subject: "Hemos recibido tu candidatura al equipo de ReFood",
+        heading: `¡Gracias por tu interés, ${nombre}!`,
+        intro: `Hemos recibido tu candidatura para el área de ${areaLabel}. El equipo de gestión te escribirá para concertar una entrevista informal.`,
+      }
       break
     }
 
@@ -542,33 +583,38 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       const telefono = str(payload.telefono)
       const dni = str(payload.dni)
       const direccion = str(payload.direccion)
-      const cuota = str(payload.cuota)
-      const iban = str(payload.iban)
       const privacidad = payload.privacidad
-      if (!nombre || !email || !dni || !cuota || !iban) {
+      if (!nombre || !email || !dni) {
         return jsonResponse({ status: "error", message: "Por favor, completa todos los campos obligatorios." }, 400)
       }
       if (!privacidad) {
         return jsonResponse({ status: "error", message: "Debes aceptar la política de privacidad." }, 400)
       }
-      const cuotaLabel = cuota === "otra" ? "Otra cantidad" : `${cuota} euros/mes`
       lookupNucleo = "Refood"
       lookupLabel = "Socios"
       replyTo = email
       subject = `Nueva alta de socio/a: ${nombre}`
       heading = "Nueva solicitud de alta como socio/a"
       intro =
-        "Una persona quiere darse de alta como socio/a de ReFood. Estos son sus datos para tramitar la domiciliación."
+        "Una persona quiere darse de alta como socio/a de ReFood. Configurará ella misma una transferencia periódica desde su banco; comprobad la primera aportación con el concepto indicado."
       fields = [
         { label: "Nombre", value: nombre },
         { label: "Email", value: email },
         { label: "Teléfono", value: telefono || "No indicado" },
         { label: "DNI/NIE", value: dni },
         { label: "Dirección", value: direccion || "No indicada" },
-        { label: "Cuota mensual", value: cuotaLabel },
-        { label: "IBAN", value: iban },
+        { label: "Forma de pago", value: "Transferencia periódica (mínimo 10 euros/mes)" },
+        { label: "Concepto esperado", value: `Socio ReFood - ${nombre}` },
       ]
-      whatsappPrefill = `Hola, soy ${nombre}. Acabo de solicitar el alta como socio/a de ReFood.`
+      confirmation = {
+        to: email,
+        name: nombre,
+        subject: "Bienvenida/o como socio/a de ReFood",
+        heading: `¡Gracias por hacerte socio/a, ${nombre}!`,
+        intro:
+          "Hemos recibido tu solicitud de alta. Para completarla, programa una transferencia periódica mensual desde tu banco con estos datos:",
+        extraHtml: buildTransferInstructionsHtml(nombre),
+      }
       break
     }
 
@@ -589,9 +635,16 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       if (!nucleoLabel) {
         return jsonResponse({ status: "error", message: "El núcleo seleccionado no es válido." }, 400)
       }
-      lookupNucleo = nucleoLabel
+      lookupNucleo = "Refood"
       lookupLabel = "Donantes"
       replyTo = email
+      confirmation = {
+        to: email,
+        name: contacto,
+        subject: "Hemos recibido vuestra oferta de donación de alimentos",
+        heading: `¡Gracias, ${contacto}!`,
+        intro: `Hemos recibido los datos de ${negocio}. El equipo de ${nucleoLabel} os contactará en los próximos días para coordinar la primera recogida.`,
+      }
       subject = `Nuevo comercio donante en ${nucleoLabel}: ${negocio}`
       heading = `Nuevo comercio donante (${nucleoLabel})`
       intro = "Un comercio quiere donar su excedente de alimentos. Estos son sus datos para coordinar la recogida."
@@ -606,7 +659,6 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Horario de cierre", value: horario || "No indicado" },
       ]
       message = comentarios
-      whatsappPrefill = `Hola, soy ${contacto} de ${negocio}. Nos gustaría donar nuestro excedente de alimentos a ReFood (${nucleoLabel}).`
       break
     }
 
@@ -641,7 +693,13 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Método de pago", value: METODO_LABELS[metodo] || metodo },
         { label: "Fecha de la donación", value: fecha },
       ]
-      whatsappPrefill = `Hola, soy ${nombre}. He realizado una donación a ReFood y he solicitado el certificado fiscal.`
+      confirmation = {
+        to: email,
+        name: nombre,
+        subject: "Hemos recibido tu solicitud de certificado de donación",
+        heading: `¡Gracias por tu donación, ${nombre}!`,
+        intro: "Hemos recibido tu solicitud. Te enviaremos el certificado fiscal a este correo una vez comprobada la donación.",
+      }
       break
     }
 
@@ -672,7 +730,13 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Interés", value: interes ? INTERES_LABELS[interes] || interes : "No indicado" },
       ]
       message = msg
-      whatsappPrefill = `Hola, escribo de ${entidad}. Acabamos de enviar una propuesta de colaboración a ReFood.`
+      confirmation = {
+        to: email,
+        name: contacto,
+        subject: "Hemos recibido vuestra propuesta de colaboración",
+        heading: `Gracias, ${contacto}`,
+        intro: `Hemos recibido la propuesta de ${entidad}. El equipo de alianzas la revisará y os responderá en breve.`,
+      }
       break
     }
 
@@ -688,9 +752,19 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       }
       const nucleoLabel = NUCLEO_LABELS[barrio]
       const zonaLabel = nucleoLabel || "Otro barrio"
-      lookupNucleo = nucleoLabel || "Refood"
-      lookupLabel = nucleoLabel ? "Beneficiarios" : "Informacion"
+      lookupNucleo = "Refood"
+      lookupLabel = "Beneficiarios"
       replyTo = email
+      if (email) {
+        confirmation = {
+          to: email,
+          name: nombre,
+          subject: "Hemos recibido tu solicitud de ayuda",
+          heading: `Hola, ${nombre}`,
+          intro:
+            "Hemos recibido tu solicitud. Una persona del equipo te llamará al teléfono que nos has indicado lo antes posible para explicarte cómo funciona el reparto.",
+        }
+      }
       subject = `Solicitud de ayuda — ${zonaLabel}: ${nombre}`
       heading = `Nueva solicitud de ayuda (${zonaLabel})`
       intro =
@@ -703,7 +777,6 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Personas en el hogar", value: personas },
       ]
       message = msg
-      whatsappPrefill = `Hola, soy ${nombre}. Acabo de enviar una solicitud de ayuda desde la web de ReFood (${zonaLabel}).`
       break
     }
 
@@ -730,7 +803,13 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         { label: "Barrio o zona", value: barrio },
       ]
       message = msg
-      whatsappPrefill = `Hola, soy ${nombre}. Me gustaría crear un núcleo ReFood en ${barrio}.`
+      confirmation = {
+        to: email,
+        name: nombre,
+        subject: "Hemos recibido tu interés en abrir un núcleo ReFood",
+        heading: `¡Qué ilusión, ${nombre}!`,
+        intro: `Hemos recibido tu interés en crear un núcleo ReFood en ${barrio}. El equipo de núcleos te contactará para acompañarte en los primeros pasos.`,
+      }
       break
     }
 
@@ -743,23 +822,38 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
     to: contact.email,
     replyTo: replyTo || undefined,
     subject,
-    heading,
-    intro,
-    fields,
-    message,
+    html: buildHtml({ heading, intro, fields, message }),
   })
 
   if (!deliveryResult.ok) {
     return jsonResponse({ status: "error", message: deliveryResult.error }, 502)
   }
 
-  const whatsappme = buildWhatsappLink(contact.whatsappme, whatsappPrefill)
+  if (confirmation && deliveryResult.delivery === "email") {
+    const confirmationResult = await deliverEmail(context.env, {
+      to: confirmation.to,
+      replyTo: contact.email,
+      subject: confirmation.subject,
+      html: buildHtml({
+        heading: confirmation.heading,
+        intro: confirmation.intro,
+        fields: confirmation.extraHtml ? [] : fields,
+        message: confirmation.extraHtml ? undefined : message,
+        extraHtml: confirmation.extraHtml,
+        footer:
+          "Has recibido este correo porque has enviado un formulario en la web de ReFood España. Si tienes cualquier duda, responde a este mensaje.",
+      }),
+    })
+    if (!confirmationResult.ok) {
+      console.warn("Confirmation email to submitter failed:", confirmation.to)
+    }
+  }
+
   const mailtoUrl = buildMailtoUrl(contact.email, subject, fields, message)
 
   return jsonResponse({
     status: "success",
     delivery: deliveryResult.delivery,
-    whatsappme,
     mailtoUrl,
     ...extra,
   })
