@@ -111,7 +111,7 @@ export default function QuieroHacerRutasPage() {
             </div>
 
             {/* Form Column */}
-            <div>
+            <div id="formulario" className="scroll-mt-24">
               <RouteForm />
             </div>
           </div>

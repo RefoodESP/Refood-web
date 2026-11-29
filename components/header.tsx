@@ -10,7 +10,7 @@ const navLinks = [
   { href: "/#sumate", label: "Súmate al desperdicio 0" },
   { href: "/#nucleos", label: "Nuestros núcleos" },
   { href: "/#necesitas-ayuda", label: "Necesitas ayuda" },
-  { href: "/#noticias", label: "Noticias y Eventos" },
+  { href: "/#noticias", label: "ReFood en los medios" },
   { href: "/#contacto", label: "Contacto" },
 ]
 

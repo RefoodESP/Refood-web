@@ -45,17 +45,12 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/#noticias" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                  Lo último en ReFood
+                  ReFood en los medios
                 </Link>
               </li>
               <li>
-                <Link href="/memoria-anual/" className="text-secondary-foreground/70 hover:text-primary transition-colors">
+                <Link href="/#memorias" className="text-secondary-foreground/70 hover:text-primary transition-colors">
                   Memorias anuales
-                </Link>
-              </li>
-              <li>
-                <Link href="/prensa/" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                  Prensa
                 </Link>
               </li>
               <li>
