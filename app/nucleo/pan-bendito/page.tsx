@@ -51,7 +51,7 @@ export default function NucleoPanBenditoPage() {
             </div>
             <div>
               <span className="stat-number text-3xl text-primary">20</span>
-              <span className="block text-background/70 text-sm mt-1 normal-case">Familias (unas 60 personas)</span>
+              <span className="block text-background/70 text-sm mt-1 normal-case">Familias beneficiarias</span>
             </div>
             <div>
               <span className="stat-number text-3xl text-primary">25</span>
@@ -71,27 +71,24 @@ export default function NucleoPanBenditoPage() {
               
               <div className="prose prose-lg max-w-none">
                 <p className="text-foreground/70 mb-6 normal-case text-lg">
-                  ReFood trabaja de forma microlocal: cada núcleo nace en un barrio concreto y 
-                  funciona gracias a sus propios vecinos y vecinas. La comida que sobra en los 
-                  colegios, comercios y entidades del barrio se rescata y se reparte entre las 
-                  familias que viven a pocas calles, de modo que todo queda en la comunidad.
+                  Tras la puesta en marcha del núcleo de Tetuán en 2019, Refood España se propuso 
+                  llevar el modelo a otros barrios de Madrid, manteniendo la misma idea que en 
+                  Portugal: que cada núcleo nazca en un barrio concreto y salga adelante gracias 
+                  a sus propios vecinos, comercios y familias.
                 </p>
 
                 <p className="text-foreground/70 mb-6 normal-case">
-                  Cada núcleo es autónomo bajo el paraguas de ReFood España y se apoya en tres 
-                  principios: evitar el desperdicio de alimentos, ayudar a quien lo necesita y 
-                  fortalecer los lazos entre las personas del barrio. Pan Bendito, en el distrito 
-                  de Carabanchel, al sur de Madrid, con una fuerte identidad vecinal y una larga 
-                  tradición de organización comunitaria, era el lugar idóneo para el segundo 
-                  núcleo en España tras Tetuán.
+                  Pan Bendito, en el distrito de <strong>Carabanchel</strong>, al sur de Madrid, es 
+                  un barrio con una fuerte identidad vecinal y una larga tradición de organización 
+                  comunitaria. Allí encontró el proyecto el terreno ideal para su segundo núcleo 
+                  en España.
                 </p>
 
                 <div className="my-8 p-6 bg-primary/10 border-l-4 border-primary">
                   <p className="text-foreground font-semibold normal-case mb-0">
-                    Todo empezó cuando <strong>Teresa</strong>, profesora de la Universidad 
-                    Complutense de Madrid, se puso en contacto con ReFood España. Junto a otros 
-                    vecinos y vecinas activos del barrio y del mundo del asociacionismo, montaron 
-                    Refood Pan Bendito en septiembre de 2022.
+                    En 2022, Teresa, profesora de la Universidad Complutense de Madrid, se pone en 
+                    contacto con Refood España y, junto a otros vecinos y vecinas activos del barrio 
+                    y del mundo del asociacionismo, pone en marcha Refood Pan Bendito.
                   </p>
                 </div>
 
@@ -140,7 +137,7 @@ export default function NucleoPanBenditoPage() {
                     <div className="flex-1 p-4 bg-muted">
                       <p className="text-foreground/70 normal-case mb-0">
                         Apertura al barrio y nuevos donantes. Primer curso: más de 1.000 kg 
-                        rescatados y 15 familias (50 personas) atendidas
+                        rescatados y 15 familias atendidas
                       </p>
                     </div>
                   </div>
@@ -150,8 +147,8 @@ export default function NucleoPanBenditoPage() {
                     </div>
                     <div className="flex-1 p-4 bg-muted">
                       <p className="text-foreground/70 normal-case mb-0">
-                        Curso 2025-2026: 1.340 kg rescatados, más de 20 familias (unas 60 
-                        personas) y 25 personas voluntarias
+                        Curso 2025-2026: 1.340 kg rescatados, más de 20 familias 
+                        atendidas y 25 personas voluntarias
                       </p>
                     </div>
                   </div>
@@ -254,7 +251,7 @@ export default function NucleoPanBenditoPage() {
               {/* CTA Cards */}
               <div className="space-y-4">
                 <Link 
-                  href="/quiero-hacer-rutas" 
+                  href="/quiero-hacer-rutas/?nucleo=pan-bendito#formulario" 
                   className="block p-6 bg-primary hover:bg-primary/90 transition-colors group"
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -271,7 +268,7 @@ export default function NucleoPanBenditoPage() {
                 </Link>
 
                 <Link 
-                  href="/quiero-colaborar" 
+                  href="/quiero-colaborar/?nucleo=pan-bendito#formulario" 
                   className="block p-6 border-2 border-border hover:border-primary transition-colors group"
                 >
                   <div className="flex items-center gap-3 mb-2">

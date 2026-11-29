@@ -4,11 +4,13 @@ import { useActionState } from "react"
 import { Calendar, Mail, MessageCircle, CheckCircle2 } from "lucide-react"
 import { submitRouteForm, type RouteFormState } from "./actions"
 import { PrivacyNotice } from "@/components/privacy-notice"
+import { useNucleoParam } from "@/hooks/use-nucleo-param"
 
 const initialState: RouteFormState = { status: "idle" }
 
 export function RouteForm() {
   const [state, formAction, isPending] = useActionState(submitRouteForm, initialState)
+  const [nucleo, setNucleo] = useNucleoParam()
 
   if (state.status === "success") {
     return (
@@ -128,6 +130,8 @@ export function RouteForm() {
             id="nucleo"
             name="nucleo"
             required
+            value={nucleo}
+            onChange={(e) => setNucleo(e.target.value)}
             className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary outline-none transition-colors"
           >
             <option value="">Selecciona un núcleo</option>
