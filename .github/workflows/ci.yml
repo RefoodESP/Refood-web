@@ -1,0 +1,48 @@
+name: Build Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Static build
+        run: npm run build
+
+      - name: Verify static assets and 25 MiB limit
+        run: |
+          test -f out/_redirects
+          test -f out/sitemap.xml
+          test -f out/robots.txt
+          oversized=$(find out -type f -size +26214399c)
+          if [ -n "$oversized" ]; then
+            echo "Files >= 25 MiB (Cloudflare limit exceeded):"
+            echo "$oversized"
+            exit 1
+          fi
